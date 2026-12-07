@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="Tableau de bord local pour suivre et documenter les appareils de votre réseau Wi-Fi.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <title>WiFi Analyzer Pro</title>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><div class="brandmark">⌁</div><div><strong>WiFi Analyzer <span>Pro</span></strong><small>Surveillance de votre réseau local</small></div></div>
+  <div class="top-actions"><span class="status-pill"><i></i><b id="onlineState">En ligne</b></span><button class="icon-btn" id="installBtn" hidden aria-label="Installer l'application">⇩</button></div>
+</header>
+<main>
+  <section class="hero">
+    <div><p class="eyebrow">TABLEAU DE BORD</p><h1>Votre réseau,<br><em>sous contrôle.</em></h1><p class="muted">Suivez les appareils déclarés sur votre Wi-Fi et centralisez les informations de votre box.</p></div>
+    <div class="router-art" aria-hidden="true"><div class="router-waves">)))</div><div class="router-box"><span></span><span></span><span></span><span></span></div><small>ZTE F6600P</small></div>
+  </section>
+
+  <section class="network-card panel">
+    <div class="section-head"><div><p class="eyebrow">RÉSEAU CONFIGURÉ</p><h2>Ma connexion Wi-Fi</h2></div><span class="tag">Profil local</span></div>
+    <div class="network-grid">
+      <label>Nom du réseau (SSID)<input id="ssid" placeholder="Ex. Famille SANGARE"></label>
+      <label>Adresse de la box<input id="gateway" value="192.168.11.1" inputmode="decimal"></label>
+      <label>Plage réseau<input id="subnet" value="192.168.11.0/24" readonly></label>
+      <label>Modèle du routeur<input id="router" value="ZTE F6600P"></label>
+    </div>
+    <div class="network-actions"><button class="btn primary" id="routerBtn">Ouvrir l'administration de la box ↗</button><button class="btn secondary" id="saveNetwork">Enregistrer</button></div>
+    <p class="hint">L'administration de la box peut afficher une liste plus fiable des clients connectés que le navigateur.</p>
+  </section>
+
+  <section class="stats">
+    <article class="stat panel"><span class="stat-icon blue">▦</span><small>Appareils enregistrés</small><strong id="deviceCount">0</strong><span class="stat-note">Dans votre inventaire</span></article>
+    <article class="stat panel"><span class="stat-icon green">✓</span><small>Appareils connus</small><strong id="knownCount">0</strong><span class="stat-note">Marqués comme fiables</span></article>
+    <article class="stat panel"><span class="stat-icon orange">!</span><small>À vérifier</small><strong id="unknownCount">0</strong><span class="stat-note">Non encore identifiés</span></article>
+  </section>
+
+  <section class="panel devices-panel">
+    <div class="section-head"><div><p class="eyebrow">INVENTAIRE</p><h2>Mes appareils</h2></div><button class="btn primary" id="addDevice">＋ Ajouter</button></div>
+    <div class="toolbar"><input id="search" class="search" placeholder="Rechercher par nom, IP ou MAC…"><select id="filter"><option value="all">Tous les appareils</option><option value="known">Appareils connus</option><option value="unknown">À vérifier</option></select></div>
+    <div id="empty" class="empty"><div class="empty-icon">⌁</div><strong>Aucun appareil enregistré</strong><p>Ajoutez les équipements visibles dans la liste des clients de votre box ZTE.</p><button class="btn secondary" id="emptyAdd">Ajouter mon premier appareil</button></div>
+    <div id="deviceList" class="device-list"></div>
+  </section>
+
+  <section class="panel diagnostic">
+    <div class="section-head"><div><p class="eyebrow">DIAGNOSTIC DU NAVIGATEUR</p><h2>État de la connexion</h2></div><span class="tag" id="diagTag">Disponible</span></div>
+    <div class="diag-grid">
+      <div><small>Connexion Internet</small><strong id="internetValue">Vérification…</strong></div>
+      <div><small>Type de connexion</small><strong id="connectionType">Non communiqué</strong></div>
+      <div><small>Débit estimé</small><strong id="downlink">Non communiqué</strong></div>
+      <div><small>Économie de données</small><strong id="saveData">Non communiqué</strong></div>
+    </div>
+    <p class="hint">Ces informations proviennent du navigateur. Elles ne mesurent pas le débit réel du Wi-Fi et ne donnent pas la liste des clients.</p>
+  </section>
+
+  <section class="panel limits">
+    <div class="limit-icon">ⓘ</div><div><strong>À propos du scan réseau sur Android</strong><p>GitHub Pages exécute cette application dans un navigateur. Pour des raisons de sécurité, le navigateur ne peut pas effectuer un scan IP/ARP/ports complet du réseau local. Utilisez l'administration de la box pour consulter les appareils connectés, puis enregistrez-les ici. Un scan complet nécessite une application Android native ou un agent local.</p></div>
+  </section>
+  <footer>WiFi Analyzer Pro <span>•</span> Données conservées sur cet appareil</footer>
+</main>
+
+<dialog id="deviceDialog">
+  <form method="dialog" id="deviceForm">
+    <div class="dialog-head"><div><p class="eyebrow">INVENTAIRE RÉSEAU</p><h2 id="dialogTitle">Ajouter un appareil</h2></div><button class="close" value="cancel" aria-label="Fermer">×</button></div>
+    <input type="hidden" id="editId">
+    <label>Nom de l'appareil<input id="deviceName" required placeholder="Ex. Samsung de Issouf"></label>
+    <div class="form-grid"><label>Adresse IP<input id="deviceIp" placeholder="192.168.11.103" inputmode="decimal"></label><label>Adresse MAC<input id="deviceMac" placeholder="AA:BB:CC:DD:EE:FF"></label></div>
+    <div class="form-grid"><label>Type<select id="deviceType"><option>Téléphone</option><option>Ordinateur</option><option>Tablette</option><option>Téléviseur</option><option>Imprimante</option><option>Caméra</option><option>Routeur / réseau</option><option>Autre</option></select></label><label>Fabricant<input id="deviceMaker" placeholder="Samsung, ZTE…"></label></div>
+    <label class="check-row"><input id="deviceKnown" type="checkbox"> Cet appareil est connu et autorisé</label>
+    <label>Notes<textarea id="deviceNotes" rows="2" placeholder="Emplacement, utilisateur, remarques…"></textarea></label>
+    <div class="dialog-actions"><button type="button" class="btn secondary" id="cancelDialog">Annuler</button><button type="submit" class="btn primary" id="submitDevice">Enregistrer</button></div>
+  </form>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>

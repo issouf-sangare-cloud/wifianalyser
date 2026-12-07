@@ -1,0 +1,19 @@
+{
+  "name": "WiFi Analyzer Pro",
+  "short_name": "WiFi Analyzer",
+  "description": "Inventaire et suivi local des appareils du réseau Wi-Fi",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0c1320",
+  "theme_color": "#101827",
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
